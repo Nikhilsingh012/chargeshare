@@ -1,0 +1,418 @@
+/* ================================================================
+   CINEMATIC LANDING — minimal luxury
+   Black backgrounds · white type · thin hairlines · no gradient text
+   Inspired by Polestar / Porsche / Tesla
+   ================================================================ */
+
+.cine-page {
+  position: relative;
+  background: #0a0a0a;
+  color: #f5f5f4;
+  overflow-x: hidden;
+  margin-top: 0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ---------- Hero ---------- */
+.cine-hero {
+  position: relative;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  background: #0a0a0a;
+  display: flex;
+  align-items: flex-end;
+}
+.cine-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/hero-bg.gif');
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.08) saturate(1.05) brightness(0.65);
+  transform-origin: center center;
+  will-change: transform;
+}
+.cine-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(10,10,10,0.45) 0%, rgba(10,10,10,0.15) 40%, rgba(10,10,10,0.5) 72%, #0a0a0a 100%),
+    linear-gradient(90deg, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.15) 55%, transparent 100%);
+  pointer-events: none;
+}
+.cine-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding-bottom: 14vh;
+}
+.cine-eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8a8a88;
+  margin: 0 0 22px;
+}
+.cine-title {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 200;
+  font-size: clamp(56px, 9vw, 140px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  margin: 0 0 20px;
+  color: #ffffff;
+}
+.cine-sub {
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: #b8b8b6;
+  max-width: 480px;
+  margin: 0 0 38px;
+}
+.cine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cine-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.cine-btn-primary {
+  color: #0a0a0a;
+  background: #f5f5f4;
+  border: 1px solid #f5f5f4;
+}
+.cine-btn-primary:hover { background: #ffffff; }
+.cine-btn-ghost {
+  color: #f5f5f4;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.cine-btn-ghost:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.04); }
+.cine-scroll-hint {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #6e6e6c;
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.cine-scroll-line {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.5));
+  animation: cine-scroll 2s ease-in-out infinite;
+}
+@keyframes cine-scroll {
+  0%, 100% { transform: scaleY(0.3); opacity: 0.3; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ---------- Generic sections ---------- */
+.cine-section {
+  position: relative;
+  padding: clamp(90px, 14vh, 180px) 0;
+  background: #0a0a0a;
+}
+.cine-section-inner {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.cine-h2 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 200;
+  font-size: clamp(34px, 4.6vw, 68px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 0 0 22px;
+}
+.cine-lead {
+  font-size: clamp(16px, 1.4vw, 19px);
+  font-weight: 300;
+  line-height: 1.7;
+  color: #a0a0a0;
+  max-width: 560px;
+  margin: 0;
+}
+
+/* ---------- Chargers list (editorial rows, no cards) ---------- */
+.cine-chargers .cine-section-inner { margin-bottom: 56px; }
+.cine-chargers-list {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.cine-charger-row {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  color: #f5f5f4;
+  text-decoration: none;
+  transition: background 0.2s ease, padding 0.2s ease;
+}
+.cine-charger-row:hover {
+  background: rgba(255,255,255,0.03);
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.cine-charger-id {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cine-charger-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #f5f5f4;
+}
+.cine-charger-power {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #b8b8b6;
+  letter-spacing: 0.02em;
+}
+.cine-charger-main h3 {
+  font-size: 19px;
+  font-weight: 400;
+  margin: 0 0 4px;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+.cine-charger-main p {
+  font-size: 13px;
+  color: #7c7c7a;
+  margin: 0;
+}
+.cine-charger-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.cine-charger-price {
+  font-size: 17px;
+  font-weight: 400;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.cine-charger-price small {
+  font-size: 11px;
+  color: #7c7c7a;
+  margin-left: 2px;
+}
+.cine-charger-status {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  border-radius: 2px;
+  color: #9a9a98;
+  border: 1px solid rgba(255,255,255,0.18);
+}
+.cine-charger-status.on {
+  color: #f5f5f4;
+  border-color: rgba(255,255,255,0.45);
+}
+.cine-skeleton {
+  height: 74px;
+  background: linear-gradient(100deg, rgba(255,255,255,0.02) 30%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.02) 70%);
+  background-size: 200% 100%;
+  animation: cine-shimmer 1.4s linear infinite;
+}
+@keyframes cine-shimmer { to { background-position: -200% 0; } }
+.cine-chargers-cta {
+  width: min(1120px, calc(100% - 48px));
+  margin: 44px auto 0;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ---------- Booking ---------- */
+.cine-booking-grid {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+}
+.cine-booking-points {
+  list-style: none;
+  margin: 28px 0 34px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  counter-reset: book;
+}
+.cine-booking-points li {
+  counter-increment: book;
+  padding-left: 32px;
+  position: relative;
+  font-size: 15px;
+  color: #b8b8b6;
+}
+.cine-booking-points li::before {
+  content: '0' counter(book);
+  position: absolute;
+  left: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  color: #6e6e6c;
+  letter-spacing: 0.1em;
+}
+.cine-booking-card {
+  padding: 30px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 2px;
+  background: #0f0f0f;
+}
+.cine-booking-card-head {
+  padding-bottom: 20px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.cine-booking-card-head h3 {
+  margin: 0 0 3px;
+  font-size: 18px;
+  font-weight: 400;
+  color: #ffffff;
+}
+.cine-booking-card-head p {
+  margin: 0;
+  font-size: 13px;
+  color: #7c7c7a;
+}
+.cine-booking-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 14px;
+  color: #9a9a98;
+}
+.cine-booking-row strong { color: #f5f5f4; font-weight: 400; font-variant-numeric: tabular-nums; }
+.cine-booking-total { border-bottom: none; margin-top: 4px; font-size: 15px; }
+.cine-booking-total strong { font-size: 24px; font-weight: 300; color: #ffffff; }
+.cine-booking-pin {
+  margin: 16px 0 0;
+  font-size: 12px;
+  color: #7c7c7a;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Host ---------- */
+.cine-host-grid {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(32px, 6vw, 90px);
+  align-items: center;
+}
+.cine-host-stats {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.cine-host-stats div {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cine-host-stats strong {
+  font-size: 17px;
+  font-weight: 300;
+  color: #ffffff;
+}
+.cine-host-stats span {
+  font-size: 13px;
+  color: #7c7c7a;
+  text-align: right;
+}
+
+/* ---------- Final CTA ---------- */
+.cine-final {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding-top: clamp(140px, 20vh, 240px);
+  padding-bottom: clamp(140px, 20vh, 240px);
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.cine-final-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/hero-bg.gif');
+  background-size: cover;
+  background-position: center 60%;
+  filter: contrast(1.05) saturate(0.85) brightness(0.45);
+  opacity: 0.55;
+}
+.cine-final-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #0a0a0a 0%, rgba(10,10,10,0.35) 45%, rgba(10,10,10,0.9) 100%);
+  pointer-events: none;
+}
+.cine-final-inner { position: relative; z-index: 2; }
+.cine-final-title { font-size: clamp(40px, 6.4vw, 88px); }
+.cine-final-actions { justify-content: center; margin-top: 40px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .cine-hero { min-height: 600px; }
+  .cine-hero-inner { padding-bottom: 16vh; }
+  .cine-title { font-size: clamp(44px, 14vw, 68px); }
+  .cine-actions { flex-direction: column; align-items: stretch; }
+  .cine-btn { justify-content: center; }
+  .cine-charger-row { grid-template-columns: 1fr auto; gap: 12px; }
+  .cine-charger-id { display: none; }
+  .cine-booking-grid, .cine-host-grid { grid-template-columns: 1fr; }
+  .cine-host-stats div { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .cine-host-stats span { text-align: left; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cine-scroll-line, .cine-skeleton { animation: none; }
+}
