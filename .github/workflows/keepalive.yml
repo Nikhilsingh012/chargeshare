@@ -1,0 +1,26 @@
+name: Keep API awake
+
+# Render's free tier sleeps after ~15 minutes of inactivity. This scheduled
+# ping keeps the production API warm so the first visitor never waits on a
+# cold start. Free and account-less (uses GitHub Actions).
+on:
+  schedule:
+    # Every 10 minutes (UTC). Render sleeps at 15 min idle, so this stays ahead.
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: keep-api-awake
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping production health endpoint
+        run: |
+          url="https://chargeshare-api.onrender.com/health"
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 "$url" || echo "000")
+          echo "Health endpoint responded: $code"
+          # Non-2xx (e.g. a cold 503) is fine; the next run retries.
+          exit 0
