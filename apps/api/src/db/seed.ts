@@ -46,15 +46,16 @@ if (Number(countRows[0]?.count ?? '0') === 0) {
     { title: 'Cyber Hub Green Lot', description: 'Quiet AC point at the green parking zone.', lat: 28.4945, lng: 77.0885, connector: 'Type 2', power: 7.4, pricePaise: 1400, type: 'AC', address: 'Cyber Hub, DLF Cyber City, Gurugram' },
   ];
 
+  // $1 is the shared host_id; each charger contributes 9 more params.
   const values: unknown[] = [hostId];
   const tuples: string[] = [];
-  demoChargers.forEach((c) => {
-    const b = values.length;
-    // columns after host_id: title, description, lat, lng, exact_address,
-    // connector_type, power_kw, charging_type, price_per_kwh_paise, status, verification_status
-    tuples.push(`($${b}, $${b + 1}, $${b + 2}, $${b + 3}, $${b + 4}, $${b + 5}, $${b + 6}, $${b + 7}, $${b + 8}, $${b + 9}, 'active', 'verified')`);
+  for (const c of demoChargers) {
+    const b = values.length + 1; // first free placeholder index (host is $1)
+    tuples.push(
+      `($1, $${b}, $${b + 1}, $${b + 2}, $${b + 3}, $${b + 4}, $${b + 5}, $${b + 6}, $${b + 7}, $${b + 8}, 'active', 'verified')`,
+    );
     values.push(c.title, c.description, c.lat, c.lng, c.address, c.connector, c.power, c.type, c.pricePaise);
-  });
+  }
 
   await pool.query(
     `INSERT INTO chargers
